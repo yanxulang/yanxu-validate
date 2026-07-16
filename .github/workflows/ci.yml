@@ -60,9 +60,9 @@ jobs:
           set -eu
           yanxu="$GITHUB_WORKSPACE/.yanxu-current/target/debug/yanxu"
           "$yanxu" 试 tests --json
-          for file in tests/*.yx; do "$yanxu" 字节 "$file"; done
-          for file in examples/*.yx; do "$yanxu" "$file"; "$yanxu" 字节 "$file"; done
-          for file in benchmarks/*.yx; do "$yanxu" "$file"; "$yanxu" 字节 "$file"; done
+          for file in tests/*.yx; do printf '字节码规格：%s\n' "$file"; "$yanxu" 字节 "$file"; done
+          for file in examples/*.yx; do printf '树示例：%s\n' "$file"; "$yanxu" "$file"; printf '字节码示例：%s\n' "$file"; "$yanxu" 字节 "$file"; done
+          for file in benchmarks/*.yx; do printf '树基准：%s\n' "$file"; "$yanxu" "$file"; printf '字节码基准：%s\n' "$file"; "$yanxu" 字节 "$file"; done
           "$yanxu" 兼容 tests --json > "$RUNNER_TEMP/tests-compat.json"
           "$yanxu" 兼容 examples --json > "$RUNNER_TEMP/examples-compat.json"
           "$yanxu" 兼容 benchmarks --json > "$RUNNER_TEMP/benchmarks-compat.json"
@@ -133,8 +133,8 @@ jobs:
           "$yanxu" 包 .
           find src tests examples benchmarks -type f -name '*.yx' -print | while IFS= read -r file; do "$yanxu" 查 "$file"; done
           "$yanxu" 试 tests --json
-          for file in tests/*.yx; do "$yanxu" 字节 "$file"; done
-          for file in examples/*.yx; do "$yanxu" "$file"; "$yanxu" 字节 "$file"; done
-          for file in benchmarks/*.yx; do "$yanxu" "$file"; "$yanxu" 字节 "$file"; done
+          for file in tests/*.yx; do printf '字节码规格：%s\n' "$file"; "$yanxu" 字节 "$file"; done
+          for file in examples/*.yx; do printf '树示例：%s\n' "$file"; "$yanxu" "$file"; printf '字节码示例：%s\n' "$file"; "$yanxu" 字节 "$file"; done
+          for file in benchmarks/*.yx; do printf '树基准：%s\n' "$file"; "$yanxu" "$file"; printf '字节码基准：%s\n' "$file"; "$yanxu" 字节 "$file"; done
           "$yanxu" 包 锁 .
           "$yanxu" 编 . -o "$RUNNER_TEMP/yanxu-validate.yxb" --release
