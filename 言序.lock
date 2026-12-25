@@ -1,7 +1,7 @@
 lock_version = 2
-manifest_checksum = "63f0cc8080474a47aa158d9ca19bbaf0786848e5c57eff938626f4771ea2f813"
-target = "aarch64-apple-darwin"
-generator = "1.1.8"
+manifest_checksum = "16de33db00916e3d8d82ac3b361710318772aef67444aa10b1f2ea6b5e94456f"
+target = "x86_64-unknown-linux-gnu"
+generator = "1.2.1"
 package = []
 
 [root_dependencies]
