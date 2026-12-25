@@ -1,20 +1,20 @@
 # 言验
 
-言验（`yanxu-validate`）1.0.0 是面向言序的可组合数据验证、转换和结构化问题库。它用中文链式 API 描述不可信输入边界，一次返回全部可确定问题，并提供言据 Schema、ORM 模型和 HTTP 请求适配器。
+言验（`yanxu-validate`）1.1.0 是面向言序的可组合数据验证、转换和结构化问题库。它用中文链式 API 描述不可信输入边界，一次返回全部可确定问题，并提供言据 Schema、ORM 模型和 HTTP 请求适配器。
 
 ## 安装
 
 最低支持言序 1.2.1。仓库名与中文包名不同，使用言包安装时显式指定包名：
 
 ```sh
-yanbao add validate --package 言验 --version "^1.0"
+yanbao add validate --package 言验 --version "^1.1"
 ```
 
 等价清单依赖：
 
 ```toml
 [依赖]
-言验 = { git = "https://github.com/yanxulang/yanxu-validate.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言验 = { git = "https://github.com/yanxulang/yanxu-validate.git", 修订 = "v1.1.0", 版 = "^1.1" }
 ```
 
 ## 五分钟示例

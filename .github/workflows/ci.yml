@@ -33,7 +33,7 @@ jobs:
           test -d examples
           test -d tests
           test -d benchmarks
-          grep -F '版本 = "1.0.0"' 言序.toml
+          grep -F '版本 = "1.1.0"' 言序.toml
           grep -F '言序 = ">=1.2.1"' 言序.toml
           grep -F '许可 = "MIT"' 言序.toml
           grep -F '文件 = []' 言序.toml
